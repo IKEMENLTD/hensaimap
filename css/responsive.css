@@ -1,0 +1,48 @@
+@media (hover: hover) and (pointer: fine) {
+    .lender-checkbox:hover { border-color: var(--c-accent); background: var(--c-primary-soft); }
+    .quick-btn:hover { background: var(--c-primary); color: var(--c-white); border-color: var(--c-primary); }
+    .radio-label:hover { border-color: var(--c-accent); }
+    .btn-primary:hover { opacity: 0.9; }
+    .btn-calculate:hover { opacity: 0.9; transform: translateY(-1px); }
+    .chart-tab:hover { color: var(--c-primary); }
+    .lender-card:hover { box-shadow: var(--sh-lift); }
+}
+
+@media (min-width: 640px) {
+    .summary-grid { grid-template-columns: repeat(2, 1fr); gap: var(--s-4); }
+    .lender-selection { flex-direction: row; flex-wrap: wrap; }
+    .lender-checkbox { flex: 1 1 calc(50% - var(--s-3)); }
+}
+
+@media (min-width: 768px) {
+    .container { padding: 0 var(--s-8); }
+    .header { padding: var(--s-12) 0 var(--s-8); }
+    .card { padding: var(--s-8); }
+
+    #multipleLoanForms { flex-direction: row; flex-wrap: wrap; }
+    #multipleLoanForms .multiple-loan-form { flex: 1 1 calc(50% - var(--s-5)); }
+
+    .radio-group { flex-direction: row; }
+    .radio-label { flex: 1; }
+
+    .lender-grid { grid-template-columns: repeat(2, 1fr); }
+
+    .chart-container { aspect-ratio: 16 / 9; max-height: 400px; }
+    .chart-tab { font-size: var(--fs-md); }
+
+    .breakdown-cards { display: none; }
+    .breakdown-table { display: block; }
+}
+
+@media (min-width: 1024px) {
+    .summary-grid { grid-template-columns: repeat(4, 1fr); }
+    .lender-grid { grid-template-columns: repeat(3, 1fr); }
+    .btn { width: auto; min-width: 200px; }
+    .lender-card .btn, .input-section .btn-primary { width: 100%; }
+}
+
+@media print {
+    body { background: white; }
+    .header, .lender-section, .footer, .btn, .calculate-btn-wrapper { display: none; }
+    .card { box-shadow: none; border: 1px solid #ddd; break-inside: avoid; }
+}

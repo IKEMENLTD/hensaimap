@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="referrer" content="no-referrer">
+    <title>ヘンサイマップ｜はじめての返済計画シミュレーション</title>
+    <meta name="description" content="はじめてのカードローンでも安心。月々の返済額・総返済額・利息をわかりやすくシミュレーション。">
+    <meta name="keywords" content="カードローン,返済シミュレーター,返済計画,利息計算,ヘンサイマップ">
+
+    <!-- OGP Tags -->
+    <meta property="og:title" content="ヘンサイマップ｜はじめての返済計画シミュレーション">
+    <meta property="og:description" content="月々の返済額をわかりやすくシミュレーション">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Stylesheets -->
+    <link rel="stylesheet" href="css/variables.css">
+    <link rel="stylesheet" href="css/layout.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/responsive.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <h1 class="site-title">ヘンサイマップ</h1>
+            <p class="site-description">はじめての返済計画シミュレーション</p>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main">
+        <div class="container">
+                <!-- Lender Selection -->
+                <section class="input-section card">
+                    <h2 class="section-title">借入先を選ぶ</h2>
+                    <p class="section-description">複数社を選んでまとめてシミュレーションできます</p>
+                    <div class="lender-selection">
+                        <label class="lender-checkbox">
+                            <input type="checkbox" value="aiful" data-name="アイフル" data-rate="18.0">
+                            <img src="アイフル.png" alt="アイフル" class="lender-checkbox-logo">
+                            <span>アイフル</span>
+                        </label>
+                        <label class="lender-checkbox">
+                            <input type="checkbox" value="acom" data-name="アコム" data-rate="18.0">
+                            <img src="アコム.png" alt="アコム" class="lender-checkbox-logo">
+                            <span>アコム</span>
+                        </label>
+                        <label class="lender-checkbox">
+                            <input type="checkbox" value="promise" data-name="プロミスVisa" data-rate="17.8">
+                            <img src="プロミスVisa.jpg" alt="プロミスVisa" class="lender-checkbox-logo">
+                            <span>プロミスVisa</span>
+                        </label>
+                        <label class="lender-checkbox">
+                            <input type="checkbox" value="mobit" data-name="SMBCモビット" data-rate="18.0">
+                            <img src="モビット.jpg" alt="SMBCモビット" class="lender-checkbox-logo">
+                            <span>SMBCモビット</span>
+                        </label>
+                        <label class="lender-checkbox">
+                            <input type="checkbox" value="kiraboshi" data-name="きらぼし銀行" data-rate="14.8">
+                            <img src="きらぼし銀行.png" alt="きらぼし銀行" class="lender-checkbox-logo">
+                            <span>きらぼし銀行</span>
+                        </label>
+                        <label class="lender-checkbox">
+                            <input type="checkbox" value="seven" data-name="セブン銀行" data-rate="15.0">
+                            <img src="セブン銀行.png" alt="セブン銀行" class="lender-checkbox-logo">
+                            <span>セブン銀行</span>
+                        </label>
+                    </div>
+                </section>
+
+                <!-- Dynamic Input Forms Container -->
+                <div id="multipleLoanForms"></div>
+
+                <!-- Calculate Button -->
+                <div class="calculate-btn-wrapper">
+                    <button id="calculateMultipleBtn" class="btn btn-calculate">
+                        <span class="btn-text">返済計画を計算する</span>
+                    </button>
+                    <p class="calculate-note">※ すぐに結果が表示されます</p>
+                </div>
+
+                <!-- Multiple Loan Results -->
+                <section id="multipleResultSection" style="display: none;">
+                    <!-- Summary -->
+                    <div class="summary-grid">
+                        <div class="summary-card card">
+                            <div class="summary-label">月々の返済額合計</div>
+                            <div class="summary-value" id="multipleMonthlyTotal">-</div>
+                        </div>
+                        <div class="summary-card card">
+                            <div class="summary-label">総借入金額</div>
+                            <div class="summary-value" id="multiplePrincipalTotal">-</div>
+                        </div>
+                        <div class="summary-card card">
+                            <div class="summary-label">総返済額</div>
+                            <div class="summary-value" id="multipleTotalPayment">-</div>
+                        </div>
+                        <div class="summary-card card">
+                            <div class="summary-label">利息合計</div>
+                            <div class="summary-value" id="multipleInterestTotal">-</div>
+                        </div>
+                    </div>
+
+                    <!-- Company Breakdown -->
+                    <div class="card breakdown-section">
+                        <h3 class="section-title">会社別内訳</h3>
+                        <!-- Mobile Card View -->
+                        <div id="multipleBreakdownCards" class="breakdown-cards"></div>
+                        <!-- Desktop Table View -->
+                        <div class="table-responsive breakdown-table">
+                            <table class="schedule-table">
+                                <thead>
+                                    <tr>
+                                        <th>会社名</th>
+                                        <th>借入金額</th>
+                                        <th>月々返済額</th>
+                                        <th>返済期間</th>
+                                        <th>総返済額</th>
+                                        <th>利息</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="multipleBreakdownBody">
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Charts -->
+                    <div class="chart-section card">
+                        <h3 class="section-title">返済状況グラフ</h3>
+                        <div class="chart-tabs">
+                            <button class="chart-tab active" data-mchart="stacked">返済額</button>
+                            <button class="chart-tab" data-mchart="pie">借入内訳</button>
+                            <button class="chart-tab" data-mchart="balance">残高</button>
+                        </div>
+                        <div class="chart-container">
+                            <canvas id="multipleChartCanvas"></canvas>
+                        </div>
+                    </div>
+                </section>
+
+            <!-- カードローン申込セクション -->
+            <section class="lender-section">
+                <h2 class="section-title">おすすめカードローン</h2>
+                <div class="lender-grid">
+                    <!-- アイフル -->
+                    <div class="lender-card card">
+                        <div class="lender-header">
+                            <img src="アイフル.png" alt="アイフル" class="lender-logo">
+                            <h3 class="lender-name">アイフル</h3>
+                        </div>
+                        <div class="lender-info">
+                            <div class="info-row">
+                                <span class="info-label">金利</span>
+                                <span class="info-value">3.0%〜18.0%</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">限度額</span>
+                                <span class="info-value">最大800万円</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">審査時間</span>
+                                <span class="info-value">最短18分</span>
+                            </div>
+                        </div>
+                        <ul class="lender-features">
+                            <li>Web申込で最短18分融資</li>
+                            <li>初めての方なら最大30日間利息0円</li>
+                            <li>24時間365日即時振込可能</li>
+                        </ul>
+                        <a href="https://go5.link/215/1070/" class="btn btn-primary" rel="noopener noreferrer nofollow" target="_blank">
+                            公式サイトで申し込む
+                        </a>
+                    </div>
+
+                    <!-- アコム -->
+                    <div class="lender-card card">
+                        <div class="lender-header">
+                            <img src="アコム.png" alt="アコム" class="lender-logo">
+                            <h3 class="lender-name">アコム</h3>
+                        </div>
+                        <div class="lender-info">
+                            <div class="info-row">
+                                <span class="info-label">金利</span>
+                                <span class="info-value">3.0%〜18.0%</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">限度額</span>
+                                <span class="info-value">最大800万円</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">審査時間</span>
+                                <span class="info-value">最短20分</span>
+                            </div>
+                        </div>
+                        <ul class="lender-features">
+                            <li>三菱UFJフィナンシャル・グループ</li>
+                            <li>初めての方なら最大30日間金利0円</li>
+                            <li>楽天銀行口座で24時間振込可能</li>
+                        </ul>
+                        <a href="https://provision.ikemen.ltd/157nq5aa6nb6bb04/cl/?bId=5819zqfd" class="btn btn-primary" rel="noopener noreferrer nofollow" target="_blank">
+                            公式サイトで申し込む
+                        </a>
+                    </div>
+
+                    <!-- プロミスVisa -->
+                    <div class="lender-card card">
+                        <div class="lender-header">
+                            <img src="プロミスVisa.jpg" alt="プロミスVisa" class="lender-logo">
+                            <h3 class="lender-name">プロミスVisa</h3>
+                        </div>
+                        <div class="lender-info">
+                            <div class="info-row">
+                                <span class="info-label">金利</span>
+                                <span class="info-value">4.5%〜17.8%</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">限度額</span>
+                                <span class="info-value">最大800万円</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">審査時間</span>
+                                <span class="info-value">最短20分</span>
+                            </div>
+                        </div>
+                        <ul class="lender-features">
+                            <li>SMBCグループ</li>
+                            <li>初めての方なら30日間無利息</li>
+                            <li>アプリローンで手続き簡単</li>
+                        </ul>
+                        <a href="https://provision.ikemen.ltd/157nq5aa6nb6bb04/cl/?bId=6R10868a" class="btn btn-primary" rel="noopener noreferrer nofollow" target="_blank">
+                            公式サイトで申し込む
+                        </a>
+                    </div>
+
+                    <!-- SMBCモビット -->
+                    <div class="lender-card card">
+                        <div class="lender-header">
+                            <img src="モビット.jpg" alt="SMBCモビット" class="lender-logo">
+                            <h3 class="lender-name">SMBCモビット</h3>
+                        </div>
+                        <div class="lender-info">
+                            <div class="info-row">
+                                <span class="info-label">金利</span>
+                                <span class="info-value">3.0%〜18.0%</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">限度額</span>
+                                <span class="info-value">最大800万円</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">審査時間</span>
+                                <span class="info-value">10秒簡易審査</span>
+                            </div>
+                        </div>
+                        <ul class="lender-features">
+                            <li>WEB完結申込で電話連絡なし</li>
+                            <li>Tポイントサービスあり</li>
+                            <li>三井住友カード提携</li>
+                        </ul>
+                        <a href="https://provision.ikemen.ltd/157nq5aa6nb6bb04/cl/?bId=9aCf66f2" class="btn btn-primary" rel="noopener noreferrer nofollow" target="_blank">
+                            公式サイトで申し込む
+                        </a>
+                    </div>
+
+                    <!-- きらぼし銀行 -->
+                    <div class="lender-card card">
+                        <div class="lender-header">
+                            <img src="きらぼし銀行.png" alt="きらぼし銀行" class="lender-logo">
+                            <h3 class="lender-name">きらぼし銀行</h3>
+                        </div>
+                        <div class="lender-info">
+                            <div class="info-row">
+                                <span class="info-label">金利</span>
+                                <span class="info-value">1.6%〜14.8%</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">限度額</span>
+                                <span class="info-value">最大1,000万円</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">審査時間</span>
+                                <span class="info-value">最短当日</span>
+                            </div>
+                        </div>
+                        <ul class="lender-features">
+                            <li>銀行カードローンの安心感</li>
+                            <li>低金利で大口融資に対応</li>
+                            <li>口座なしでも申込可能</li>
+                        </ul>
+                        <a href="https://provision.ikemen.ltd/157nq5aa6nb6bb04/cl/?bId=80617G04" class="btn btn-primary" rel="noopener noreferrer nofollow" target="_blank">
+                            公式サイトで申し込む
+                        </a>
+                    </div>
+
+                    <!-- セブン銀行 -->
+                    <div class="lender-card card">
+                        <div class="lender-header">
+                            <img src="セブン銀行.png" alt="セブン銀行" class="lender-logo">
+                            <h3 class="lender-name">セブン銀行</h3>
+                        </div>
+                        <div class="lender-info">
+                            <div class="info-row">
+                                <span class="info-label">金利</span>
+                                <span class="info-value">12.0%〜15.0%</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">限度額</span>
+                                <span class="info-value">最大300万円</span>
+                            </div>
+                            <div class="info-row">
+                                <span class="info-label">審査時間</span>
+                                <span class="info-value">最短翌日</span>
+                            </div>
+                        </div>
+                        <ul class="lender-features">
+                            <li>全国セブンATMで借入・返済</li>
+                            <li>セブン銀行口座で管理が簡単</li>
+                            <li>アプリで手続き完結</li>
+                        </ul>
+                        <a href="#" class="btn btn-primary" rel="noopener noreferrer nofollow" target="_blank">
+                            公式サイトで申し込む
+                        </a>
+                    </div>
+                </div>
+
+                <!-- 注意事項 -->
+                <div class="disclaimer card">
+                    <h4>ご利用は計画的に</h4>
+                    <ul>
+                        <li>お借入時の年齢が満20歳以上の方</li>
+                        <li>安定した収入と返済能力を有する方</li>
+                        <li>各社所定の基準を満たす方</li>
+                    </ul>
+                    <p class="disclaimer-note">
+                        ※ シミュレーション結果は概算です。実際の返済額とは異なる場合があります。<br>
+                        ※ 各カードローン会社の審査結果により、ご希望に添えない場合があります。<br>
+                        ※ 最新の情報は各社公式サイトでご確認ください。
+                    </p>
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <p class="footer-text">&copy; 2025 ヘンサイマップ</p>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="js/calculator.js"></script>
+    <script src="js/chart-handler.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/multiple-loan.js"></script>
+</body>
+</html>
